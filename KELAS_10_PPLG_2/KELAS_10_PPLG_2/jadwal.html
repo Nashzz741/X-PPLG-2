@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jadwal Pelajaran - Kelas 10 PPLG 2</title>
+
+    <!-- Font & Ikon -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <!-- AOS Animasi -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <h1>Jadwal Pelajaran</h1>
+      <p>Kelas 10 PPLG 2 - SMKN 1 Subang</p>
+    </header>
+
+    <!-- ===== NAVIGASI ===== -->
+    <nav class="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="daftar_siswa.html">Daftar Siswa</a>
+      <a href="jadwal.html" class="active">Jadwal Pelajaran</a>
+      <a href="galeri.php">Galeri</a>
+      <a href="struktur.html">Struktur Kelas</a>
+      <a href="../KELAS_10_PPLG_2/karya.php">Karya</a>
+    </nav>
+
+    <!-- ===== JADWAL PELAJARAN ===== -->
+    <main class="content">
+      <section id="jadwal" class="active">
+        <h2 data-aos="fade-up">Jadwal Pelajaran Mingguan</h2>
+        <div class="jadwal-grid">
+          <div class="jadwal-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon">💻</div>
+            <h3>Senin</h3>
+            <p>
+              <strong>Mata Pelajaran:</strong><br />
+              Informatika, Bahasa Indonesia, Matematika, Sejarah
+            </p>
+            <p>
+              <strong>Guru:</strong><br />
+              Bu Yani, Bu Iin Irmayanti, Pak Asep Komara, Bu Lisna
+            </p>
+          </div>
+
+          <div class="jadwal-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon">🧠</div>
+            <h3>Selasa</h3>
+            <p>
+              <strong>Mata Pelajaran:</strong><br />
+              Pemrograman, Bahasa Inggris, Seni Budaya
+            </p>
+            <p>
+              <strong>Guru:</strong><br />
+              Pak Wendy, Bu Annia, Bu Iin
+            </p>
+          </div>
+
+          <div class="jadwal-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon">📚</div>
+            <h3>Rabu</h3>
+            <p>
+              <strong>Mata Pelajaran:</strong><br />
+              PJOK, PAI, Bahasa Sunda, Bahasa Indonesia
+            </p>
+            <p>
+              <strong>Guru:</strong><br />
+              Pak Fahmi, Pak Asep Zainal, Bu Lisna, Bu Iin Irmayanti
+            </p>
+          </div>
+
+          <div class="jadwal-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon">⚙️</div>
+            <h3>Kamis</h3>
+            <p>
+              <strong>Mata Pelajaran:</strong><br />
+              Matematika, PPKN, IPAS, Dasar-Dasar PPLG
+            </p>
+            <p>
+              <strong>Guru:</strong><br />
+              Pak Asep Komara, Pak Asep, Bu Iis, Bu Yani
+            </p>
+          </div>
+
+          <div class="jadwal-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="icon">🌟</div>
+            <h3>Jumat</h3>
+            <p>
+              <strong>Mata Pelajaran:</strong><br />
+              Basis Data, Bahasa Inggris, IPAS
+            </p>
+            <p>
+              <strong>Guru:</strong><br />
+              Bu Retno, Bu Annia, Bu Iis
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      &copy; 2025 Kelas 10 PPLG 2 | by: <strong>Two_XPPLG</strong>
+      <div class="social-icons">
+        <a
+          href="https://www.instagram.com/two_xpplg"
+          target="_blank"
+          class="instagram"
+        >
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a
+          href="https://www.tiktok.com/@two_xpplg"
+          target="_blank"
+          class="tiktok"
+        >
+          <i class="fab fa-tiktok"></i>
+        </a>
+      </div>
+    </footer>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

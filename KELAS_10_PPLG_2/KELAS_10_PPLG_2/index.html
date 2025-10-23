@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Kelas 10 PPLG 2</title>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ============ UMUM ============ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    html, body { scroll-behavior: smooth; }
+
+    /* ============ INTRO ============ */
+    #intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 999;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      transition: opacity 1s ease;
+    }
+
+    #bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .admin-login-btn {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      background-color: #2563eb;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .admin-login-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .intro-content img {
+  width: 130px;
+  margin-bottom: 20px;
+  animation: fadeInDown 1.2s ease;
+  border-radius: 50%; /* <<< membuat logo bulat */
+  border: 4px solid white; /* tambahkan garis putih di tepi */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* efek bayangan */
+}
+
+
+    .intro-content h1 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    #enter-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #enter-btn:hover {
+      background-color: #1e40af;
+    }
+
+    /* Animasi menghilang */
+    .fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animasi intro */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============ KONTEN UTAMA ============ */
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    nav.navbar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: #f1f5f9;
+      padding: 15px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    nav.navbar a {
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav.navbar a:hover, nav.navbar a.active {
+      color: #2563eb;
+    }
+
+    main {
+      padding: 40px 20px;
+      background: #f9fafb;
+      min-height: 70vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .menu-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      background: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #facc15;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      header h1 { font-size: 24px; }
+      .menu-card { font-size: 15px; }
+      .intro-content h1 { font-size: 22px; }
+    }
+
+    .intro-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.intro-section h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.intro-section p {
+  color: #4b5563;
+  margin-bottom: 40px;
+}
+
+/* Layout utama: foto di tengah, tombol di kanan */
+.content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+}
+
+/* Foto tengah */
+.photo-center img {
+  width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.photo-center img:hover {
+  transform: scale(1.05);
+}
+
+/* Tombol kanan */
+.button-group.right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Tombol seragam */
+.menu-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;   /* lebar seragam */
+  height: 80px;   /* tinggi seragam */
+  background-color: white;
+  border: 2px solid #dbeafe;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  color: #1e3a8a;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+
+
+
+.menu-card {
+  background-color: white;
+  border: 2px solid #dbeafe;
+  border-radius: 16px;
+  padding: 15px 25px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #1e3a8a;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.menu-card:hover {
+  background-color: #1e3a8a;
+  color: white;
+  transform: translateX(5px);
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- ====== INTRO SCREEN ====== -->
+  <div id="intro-screen">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="images/Video Background Blue light Full HD.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Tombol Login Admin -->
+    <a href="../admin/login.php" class="admin-login-btn">Login Admin</a>
+
+    <!-- Isi Intro -->
+    <div class="intro-content">
+      <img src="images/logo.png" alt="Logo Kelas" class="intro-logo" />
+      <h1>Selamat Datang di Website Kelas 10 PPLG 2</h1>
+      <button id="enter-btn">Masuk ke Website</button>
+    </div>
+  </div>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <h1>Kelas 10 PPLG 2</h1>
+    <p>Reaksi Nyata. Religius, Akhlaqul Karimah, Nyaman, dan Tertata!!</p>
+  </header>
+
+  <!-- ====== NAVIGASI ====== -->
+  <nav class="navbar">
+    <a href="#" class="active">Beranda</a>
+    <a href="daftar_siswa.html">Daftar Siswa</a>
+    <a href="jadwal.html">Jadwal Pelajaran</a>
+    <a href="galeri.php">Galeri</a>
+    <a href="struktur.html">Struktur Kelas</a>
+    <a href="../KELAS_10_PPLG_2/karya.php">Karya</a>
+  </nav>
+
+  <!-- ====== SECTION UTAMA ====== -->
+  <main class="home-section" data-aos="fade-up">
+   <section class="intro-section">
+  <h1>Selamat Datang di Website Resmi Kelas 10 PPLG 2</h1>
+  <p>
+    Website ini dibuat sebagai wadah informasi, dokumentasi kegiatan, dan hasil karya seluruh siswa kelas 10 PPLG 2.
+  </p>
+
+  <div class="content-wrapper">
+    <!-- Foto di tengah -->
+    <div class="photo-center">
+      <img src="images/foto_kelas6.jpg" alt="Foto Bersama Kelas 10 PPLG 2">
+    </div>
+
+    <!-- Tombol di kanan -->
+    <div class="button-group right">
+      <a href="daftar_siswa.html" class="menu-card">Daftar Siswa 👥</a>
+      <a href="jadwal.html" class="menu-card">Jadwal Pelajaran 📅</a>
+      <a href="galeri.php" class="menu-card">Galeri 🖼️</a>
+      <a href="struktur.html" class="menu-card">Struktur Kelas 🧩</a>
+      <a href="karya.php" class="menu-card">Karya Siswa 💡</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    &copy; 2025 Kelas 10 PPLG 2 | by: <strong>Two_XPPLG</strong>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/two_xpplg" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@two_xpplg" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+  <!-- ====== SCRIPT ====== -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Saat tombol "Masuk ke Website" diklik, hilangkan intro
+    document.getElementById("enter-btn").addEventListener("click", function () {
+      const intro = document.getElementById("intro-screen");
+      intro.classList.add("fade-out");
+      setTimeout(() => {
+        intro.style.display = "none";
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
